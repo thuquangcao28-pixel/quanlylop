@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý lớp học</title>
+</head>
+<body>
+
+<h2>📋 Danh sách trẻ</h2>
+
+<input type="text" id="nameInput" placeholder="Nhập tên trẻ">
+<button onclick="addStudent()">➕ Thêm</button>
+
+<ul id="studentList"></ul>
+
+<script>
+// Lấy dữ liệu
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function save() {
+  localStorage.setItem("students", JSON.stringify(students));
+}
+
+function render() {
+  let list = document.getElementById("studentList");
+  list.innerHTML = "";
+
+  students.forEach((name, index) => {
+    let li = document.createElement("li");
+    li.innerHTML = `
+      ${name} 
+      <button onclick="deleteStudent(${index})">❌</button>
+    `;
+    list.appendChild(li);
+  });
+}
+
+function addStudent() {
+  let name = document.getElementById("nameInput").value;
+  if (!name) return;
+
+  students.push(name);
+  save();
+  render();
+
+  document.getElementById("nameInput").value = "";
+}
+
+function deleteStudent(index) {
+  students.splice(index, 1);
+  save();
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
